@@ -6,7 +6,7 @@
   <script src="/lang-boot.js"></script>
   <title>Retro Moto | Classic car gatherings in Dubai &amp; Sharjah</title>
   <meta name="description" content="Retro Moto is a UAE classic car community. Register your car or your food kiosk, café or business for our next gathering at Al Safa Park, Dubai.">
-  <link rel="canonical" href="https://www.retromotors.ae/">
+  <link rel="canonical" href="https://retromotors.ae/">
   <meta name="theme-color" content="#1f3320">
   <link rel="icon" href="/favicon.ico" sizes="any">
   <link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32.png">
@@ -16,12 +16,12 @@
   <meta property="og:site_name" content="Retro Moto">
   <meta property="og:title" content="Retro Moto | Classic car gatherings in Dubai &amp; Sharjah">
   <meta property="og:description" content="Register your classic car, food kiosk, café or business for the next Retro Moto gathering.">
-  <meta property="og:url" content="https://www.retromotors.ae/">
-  <meta property="og:image" content="https://www.retromotors.ae/images/og-image.jpg">
+  <meta property="og:url" content="https://retromotors.ae/">
+  <meta property="og:image" content="https://retromotors.ae/images/og-image.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"Retro Moto","url":"https://www.retromotors.ae/","logo":"https://www.retromotors.ae/images/logo-512.png","email":"Retromoto.971@gmail.com","sameAs":["https://www.instagram.com/retromotors.ae/"]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"Retro Moto","url":"https://retromotors.ae/","logo":"https://retromotors.ae/images/logo-512.png","email":"Retromoto.971@gmail.com","sameAs":["https://www.instagram.com/retromotors.ae/"]}</script>
 </head>
 <body data-title-key="meta.title">
   <a class="skip-link" href="#main" data-i18n="skip">Skip to content</a>
@@ -69,10 +69,10 @@
           </a>
         </div>
         <figure class="hero-photo">
-          <img src="https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&amp;fit=crop&amp;w=1200&amp;q=75"
-               srcset="https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&amp;fit=crop&amp;w=700&amp;q=75 700w, https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&amp;fit=crop&amp;w=1200&amp;q=75 1200w"
-               sizes="(max-width: 900px) 100vw, 50vw" width="1200" height="900"
-               alt="A classic car at golden hour" data-i18n-alt="hero.photoAlt" fetchpriority="high">
+          <picture>
+            <source type="image/webp" srcset="/images/photos/hero-600.webp 600w, /images/photos/hero-900.webp 900w, /images/photos/hero-1400.webp 1400w" sizes="(max-width: 900px) 100vw, 50vw">
+            <img src="/images/photos/hero-1200.jpg" width="1200" height="1020" alt="Three Toyota GR Supras at a Retro Moto gathering in Dubai" data-i18n-alt="hero.photoAlt" fetchpriority="high">
+          </picture>
         </figure>
       </div>
       <div class="wrap pillars">
@@ -103,7 +103,10 @@
           <a class="btn btn-outline" href="#register" data-i18n="about.cta">Be part of it</a>
         </div>
         <figure class="split-photo">
-          <img src="https://images.unsplash.com/photo-1552519507-da3b142c6e3d?auto=format&amp;fit=crop&amp;w=900&amp;q=75" width="900" height="600" loading="lazy" alt="Detail of a vintage car" data-i18n-alt="about.photoAlt">
+          <picture>
+            <source type="image/webp" srcset="/images/photos/about-600.webp 600w, /images/photos/about-1000.webp 1000w" sizes="(max-width: 900px) 100vw, 50vw">
+            <img src="/images/photos/about-1000.jpg" width="1000" height="667" loading="lazy" alt="A Porsche 944 rally build at a Retro Moto gathering" data-i18n-alt="about.photoAlt">
+          </picture>
         </figure>
       </div>
     </section>
@@ -209,6 +212,30 @@
                   <select id="car-spec" name="specification" aria-describedby="car-spec-error"></select>
                   <p id="car-spec-error" class="field-error" aria-live="polite"></p>
                 </div>
+                <div class="field">
+                  <label for="car-plate-full"><span data-i18n="reg.plateFull">Plate number (full)</span> <span class="req" aria-hidden="true">*</span></label>
+                  <input id="car-plate-full" name="plate_full" required maxlength="20" autocomplete="off" dir="auto" data-rule="plate_full" placeholder="AA 12274" aria-describedby="car-plate-full-hint car-plate-full-error">
+                  <p id="car-plate-full-hint" class="hint" data-i18n="reg.plateFullHint">As written on the plate, e.g. AA 12274</p>
+                  <p id="car-plate-full-error" class="field-error" aria-live="polite"></p>
+                </div>
+                <div class="field">
+                  <label for="car-plate-source"><span data-i18n="reg.plateSource">Plate source</span> <span class="req" aria-hidden="true">*</span></label>
+                  <select id="car-plate-source" name="plate_source" required aria-describedby="car-plate-source-hint car-plate-source-error"></select>
+                  <p id="car-plate-source-hint" class="hint" data-i18n="reg.plateSourceHint">The emirate or country that issued the plate</p>
+                  <p id="car-plate-source-error" class="field-error" aria-live="polite"></p>
+                </div>
+                <div class="field">
+                  <label for="car-plate-code"><span data-i18n="reg.plateCode">Plate code</span> <span class="req" aria-hidden="true">*</span></label>
+                  <input id="car-plate-code" name="plate_code" required maxlength="10" autocomplete="off" dir="auto" data-rule="plate_code" placeholder="AA" aria-describedby="car-plate-code-hint car-plate-code-error">
+                  <p id="car-plate-code-hint" class="hint" data-i18n="reg.plateCodeHint">The letter or number category, e.g. AA, 5 or Classic</p>
+                  <p id="car-plate-code-error" class="field-error" aria-live="polite"></p>
+                </div>
+                <div class="field">
+                  <label for="car-plate-number"><span data-i18n="reg.plateNumber">Plate number (digits)</span> <span class="req" aria-hidden="true">*</span></label>
+                  <input id="car-plate-number" name="plate_number" required maxlength="8" inputmode="numeric" autocomplete="off" dir="ltr" data-rule="plate_number" placeholder="12274" aria-describedby="car-plate-number-hint car-plate-number-error">
+                  <p id="car-plate-number-hint" class="hint" data-i18n="reg.plateNumberHint">Numbers only, e.g. 12274</p>
+                  <p id="car-plate-number-error" class="field-error" aria-live="polite"></p>
+                </div>
               </div>
               <div class="field">
                 <label for="car-notes"><span data-i18n="reg.carNotes">Additional vehicle information</span> <span class="opt" data-i18n="reg.optional">(optional)</span></label>
@@ -269,7 +296,7 @@
 
             <div class="field check-field">
               <input type="checkbox" id="f-terms" name="terms" required aria-describedby="f-terms-error">
-              <label for="f-terms"><span data-i18n-html="reg.terms">I confirm that my information is accurate, that the photos and documents are mine or I’m authorised to share them, and I accept the <a href="/terms" target="_blank" rel="noopener">Terms &amp; Conditions</a>.</span> <span class="req" aria-hidden="true">*</span></label>
+              <label for="f-terms"><span id="terms-text" data-i18n-html="reg.terms">I confirm that my information is accurate, that the photos and documents are mine or I’m authorised to share them, and I accept the <a href="/terms" target="_blank" rel="noopener">Terms &amp; Conditions</a>.</span> <span class="req" aria-hidden="true">*</span></label>
               <p id="f-terms-error" class="field-error" aria-live="polite"></p>
             </div>
 
@@ -302,10 +329,19 @@
           </a>
         </div>
         <div class="mosaic">
-          <img src="https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?auto=format&amp;fit=crop&amp;w=600&amp;q=70" width="600" height="400" loading="lazy" alt="">
-          <img src="https://images.unsplash.com/photo-1544829099-b9a0c07fad1a?auto=format&amp;fit=crop&amp;w=600&amp;q=70" width="600" height="400" loading="lazy" alt="">
-          <img src="https://images.unsplash.com/photo-1489824904134-891ab64532f1?auto=format&amp;fit=crop&amp;w=600&amp;q=70" width="600" height="400" loading="lazy" alt="">
-          <p class="small mosaic-note" data-i18n="past.note">Illustrative photos. Official event photos will be added here.</p>
+          <picture>
+            <source type="image/webp" srcset="/images/photos/past-1-500.webp 500w, /images/photos/past-1-900.webp 900w" sizes="(max-width: 900px) 55vw, 30vw">
+            <img src="/images/photos/past-1-900.jpg" width="900" height="900" loading="lazy" alt="A red Nissan 300ZX with visitors at a Retro Moto gathering" data-i18n-alt="past.alt1">
+          </picture>
+          <picture>
+            <source type="image/webp" srcset="/images/photos/past-2-500.webp 500w, /images/photos/past-2-800.webp 800w" sizes="(max-width: 900px) 45vw, 20vw">
+            <img src="/images/photos/past-2-800.jpg" width="800" height="533" loading="lazy" alt="A yellow Chevrolet Corvette ZR1 beside classic cars" data-i18n-alt="past.alt2">
+          </picture>
+          <picture>
+            <source type="image/webp" srcset="/images/photos/past-3-500.webp 500w, /images/photos/past-3-800.webp 800w" sizes="(max-width: 900px) 45vw, 20vw">
+            <img src="/images/photos/past-3-800.jpg" width="800" height="533" loading="lazy" alt="A red Nissan Skyline GT-R with its bonnet open" data-i18n-alt="past.alt3">
+          </picture>
+          <p class="small mosaic-note" data-i18n="past.note">Photos from our previous gatherings.</p>
         </div>
       </div>
     </section>
@@ -344,7 +380,8 @@
       <nav class="footer-links" aria-label="Footer">
         <a href="https://www.instagram.com/retromotors.ae/" target="_blank" rel="noopener" data-i18n="footer.follow">Follow us on Instagram</a>
         <a href="mailto:Retromoto.971@gmail.com" dir="ltr">Retromoto.971@gmail.com</a>
-        <a href="/terms" data-i18n="footer.terms">Terms &amp; Conditions</a>
+        <a href="/terms" data-i18n="footer.carTerms">Car registration terms</a>
+        <a href="/vendor-terms" data-i18n="footer.vendorTerms">Kiosk &amp; business terms</a>
       </nav>
       <p class="small" data-i18n="footer.rights">© 2026 Retro Moto. All rights reserved.</p>
     </div>

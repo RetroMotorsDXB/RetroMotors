@@ -50,12 +50,20 @@ alter table public.vendor_applications add constraint vendor_applications_langua
 create sequence if not exists public.car_application_ref_seq start 1001;
 create sequence if not exists public.vendor_application_ref_seq start 1001;
 
+-- The photo rules were added after the first test application (which has no
+-- photos), so they are lifted for the backfill and restored exactly as before.
+alter table public.car_applications drop constraint if exists car_applications_require_photos;
+alter table public.vendor_applications drop constraint if exists vendor_applications_require_photos;
 update public.car_applications
    set reference_code = 'RM-C-' || nextval('public.car_application_ref_seq')
  where reference_code is null;
 update public.vendor_applications
    set reference_code = 'RM-V-' || nextval('public.vendor_application_ref_seq')
  where reference_code is null;
+alter table public.car_applications add constraint car_applications_require_photos
+  check (cardinality(photo_storage_paths) > 0) not valid;
+alter table public.vendor_applications add constraint vendor_applications_require_photos
+  check (cardinality(photo_storage_paths) > 0) not valid;
 
 alter table public.car_applications alter column reference_code set not null;
 alter table public.vendor_applications alter column reference_code set not null;

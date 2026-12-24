@@ -7,6 +7,7 @@ export default defineConfig({
       input: {
         main: resolve(__dirname, 'index.html'),
         terms: resolve(__dirname, 'terms.html'),
+        vendorTerms: resolve(__dirname, 'vendor-terms.html'),
       },
     },
   },

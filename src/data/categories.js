@@ -84,3 +84,30 @@ export const BUSINESS_GROUPS = [
     ],
   },
 ];
+
+// Plate source: the emirate or country that issued the plate (value stored in English).
+export const PLATE_SOURCES = [
+  {
+    en: 'United Arab Emirates', ar: 'الإمارات العربية المتحدة',
+    items: [
+      { en: 'Abu Dhabi', ar: 'أبوظبي' },
+      { en: 'Dubai', ar: 'دبي' },
+      { en: 'Sharjah', ar: 'الشارقة' },
+      { en: 'Ajman', ar: 'عجمان' },
+      { en: 'Umm Al Quwain', ar: 'أم القيوين' },
+      { en: 'Ras Al Khaimah', ar: 'رأس الخيمة' },
+      { en: 'Fujairah', ar: 'الفجيرة' },
+    ],
+  },
+  {
+    en: 'Other GCC countries', ar: 'دول الخليج الأخرى',
+    items: [
+      { en: 'Saudi Arabia', ar: 'المملكة العربية السعودية' },
+      { en: 'Oman', ar: 'سلطنة عُمان' },
+      { en: 'Kuwait', ar: 'الكويت' },
+      { en: 'Bahrain', ar: 'البحرين' },
+      { en: 'Qatar', ar: 'قطر' },
+    ],
+  },
+  { en: 'Other country', ar: 'دولة أخرى' },
+];

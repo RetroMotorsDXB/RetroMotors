@@ -114,8 +114,8 @@ function renderStructuredData() {
     eventStatus: 'https://schema.org/EventScheduled',
     description: ev.description_en || undefined,
     location: { '@type': 'Place', name: ev.venue_en || ev.location, address: { '@type': 'PostalAddress', addressLocality: ev.city_en || 'Dubai', addressCountry: 'AE' } },
-    organizer: { '@type': 'Organization', name: 'Retro Moto', url: 'https://www.retromotors.ae/' },
-    image: ['https://www.retromotors.ae/images/og-image.jpg'],
+    organizer: { '@type': 'Organization', name: 'Retro Moto', url: 'https://retromotors.ae/' },
+    image: ['https://retromotors.ae/images/og-image.jpg'],
   }));
   const s = document.createElement('script');
   s.type = 'application/ld+json';
