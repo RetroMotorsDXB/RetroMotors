@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#1f3320">
+  <title>Admin | Retro Moto</title>
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="apple-touch-icon" href="/images/apple-touch-icon.png">
+  <script type="module" src="/src/admin/main.js"></script>
+</head>
+<body class="admin">
+  <header class="a-top">
+    <div class="a-top-inner">
+      <a class="a-brand" href="/admin">
+        <img src="/images/logo-192.png" alt="" width="36" height="36">
+        <span class="a-brand-name">Retro Moto</span>
+        <span class="a-tag" data-t="brand.admin">Admin</span>
+      </a>
+      <nav class="a-tabs" id="tabs" aria-label="Admin" hidden>
+        <button type="button" data-view="applications" data-t="nav.applications">Applications</button>
+        <button type="button" data-view="events" data-t="nav.events">Events</button>
+        <button type="button" data-view="activity" data-t="nav.activity">Change log</button>
+      </nav>
+      <div class="a-tools">
+        <button type="button" id="lang-btn" class="a-btn a-btn-ghost a-btn-sm" data-t="lang.switch">العربية</button>
+        <button type="button" id="signout" class="a-btn a-btn-ghost a-btn-sm" data-t="signout" hidden>Sign out</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="a-main">
+    <section id="view-loading" class="a-center"><p class="a-muted" data-t="loading">Loading…</p></section>
+
+    <section id="view-login" class="a-center" hidden>
+      <form id="login-form" class="a-card a-login" novalidate>
+        <h1 data-t="login.title">Admin sign-in</h1>
+        <p id="login-link-error" class="a-alert a-alert-error" data-t="login.linkError" hidden></p>
+        <p class="a-muted" data-t="login.text">Enter the admin email address.</p>
+        <label class="a-field">
+          <span data-t="login.email">Email address</span>
+          <input id="login-email" type="email" autocomplete="email" inputmode="email" required dir="ltr">
+        </label>
+        <button type="submit" class="a-btn" id="login-btn" data-t="login.send">Email me a sign-in link</button>
+        <p id="login-msg" class="a-msg" role="status" aria-live="polite"></p>
+      </form>
+    </section>
+
+    <section id="view-denied" class="a-center" hidden>
+      <div class="a-card a-login">
+        <h1 data-t="denied.title">No admin access</h1>
+        <p id="denied-text" class="a-muted"></p>
+        <button type="button" class="a-btn" id="denied-signout" data-t="signout">Sign out</button>
+      </div>
+    </section>
+
+    <section id="view-applications" hidden>
+      <div class="a-head">
+        <h1 data-t="apps.title">Applications</h1>
+        <p id="who" class="a-muted a-small"></p>
+      </div>
+      <div id="status-chips" class="a-chips" role="group"></div>
+      <div class="a-filters">
+        <input id="f-search" type="search" class="a-input a-grow" autocomplete="off" data-t-placeholder="apps.search">
+        <select id="f-kind" class="a-input"></select>
+        <select id="f-event" class="a-input"></select>
+        <button type="button" id="btn-export" class="a-btn a-btn-ghost" data-t="apps.export">Export CSV</button>
+        <button type="button" id="btn-refresh" class="a-btn a-btn-ghost" data-t="apps.refresh">Refresh</button>
+      </div>
+      <p id="apps-count" class="a-muted a-small"></p>
+      <div id="apps-list" class="a-list"></div>
+    </section>
+
+    <section id="view-events" hidden>
+      <div class="a-head">
+        <h1 data-t="ev.title">Events</h1>
+        <button type="button" id="btn-add-event" class="a-btn" data-t="ev.add">Add event</button>
+      </div>
+      <p class="a-muted a-small" data-t="ev.siteNote"></p>
+      <div id="events-list" class="a-list"></div>
+    </section>
+
+    <section id="view-activity" hidden>
+      <div class="a-head">
+        <h1 data-t="log.title">Change log</h1>
+      </div>
+      <p class="a-muted a-small" data-t="log.intro"></p>
+      <ol id="activity-list" class="a-timeline a-card"></ol>
+    </section>
+  </main>
+
+  <dialog id="app-dialog" class="a-dialog" aria-labelledby="app-dialog-title">
+    <div class="a-dialog-head">
+      <div>
+        <p id="app-dialog-ref" class="a-ref"></p>
+        <h2 id="app-dialog-title"></h2>
+      </div>
+      <button type="button" class="a-icon-btn" data-close data-t-aria-label="d.close" aria-label="Close">×</button>
+    </div>
+    <div id="app-dialog-body" class="a-dialog-body"></div>
+  </dialog>
+
+  <dialog id="event-dialog" class="a-dialog" aria-labelledby="event-dialog-title">
+    <form id="event-form" novalidate>
+      <div class="a-dialog-head">
+        <h2 id="event-dialog-title"></h2>
+        <button type="button" class="a-icon-btn" data-close data-t-aria-label="d.close" aria-label="Close">×</button>
+      </div>
+      <div class="a-dialog-body">
+        <div class="a-grid2">
+          <label class="a-field"><span data-t="ev.titleEn"></span><input name="title_en" class="a-input" maxlength="120" required dir="ltr"></label>
+          <label class="a-field"><span data-t="ev.titleAr"></span><input name="title_ar" class="a-input" maxlength="120" required dir="rtl"></label>
+          <label class="a-field"><span data-t="ev.starts"></span><input name="starts_at" type="datetime-local" class="a-input" required dir="ltr"></label>
+          <label class="a-field"><span data-t="ev.ends"></span><input name="ends_at" type="datetime-local" class="a-input" required dir="ltr"></label>
+          <label class="a-field"><span data-t="ev.venueEn"></span><input name="venue_en" class="a-input" maxlength="120" dir="ltr"></label>
+          <label class="a-field"><span data-t="ev.venueAr"></span><input name="venue_ar" class="a-input" maxlength="120" dir="rtl"></label>
+          <label class="a-field"><span data-t="ev.cityEn"></span><input name="city_en" class="a-input" maxlength="60" dir="ltr"></label>
+          <label class="a-field"><span data-t="ev.cityAr"></span><input name="city_ar" class="a-input" maxlength="60" dir="rtl"></label>
+        </div>
+        <label class="a-field"><span data-t="ev.location"></span><input name="location" class="a-input" maxlength="200" dir="auto"></label>
+        <label class="a-field"><span data-t="ev.map"></span><input name="map_url" type="url" class="a-input" maxlength="500" dir="ltr" placeholder="https://maps.google.com/…"></label>
+        <label class="a-field"><span data-t="ev.descEn"></span><textarea name="description_en" class="a-input" rows="3" maxlength="1000" dir="ltr"></textarea></label>
+        <label class="a-field"><span data-t="ev.descAr"></span><textarea name="description_ar" class="a-input" rows="3" maxlength="1000" dir="rtl"></textarea></label>
+        <div class="a-switches">
+          <label class="a-switch"><input type="checkbox" name="is_published"><span data-t="ev.isPublished"></span></label>
+          <label class="a-switch"><input type="checkbox" name="car_registration_open"><span data-t="ev.carReg"></span></label>
+          <label class="a-switch"><input type="checkbox" name="vendor_registration_open"><span data-t="ev.vendorReg"></span></label>
+        </div>
+        <p id="event-msg" class="a-msg" role="status" aria-live="polite"></p>
+      </div>
+      <div class="a-dialog-foot">
+        <button type="button" class="a-btn a-btn-ghost" data-close data-t="ev.cancel">Cancel</button>
+        <button type="submit" class="a-btn" id="event-save" data-t="ev.save">Save event</button>
+      </div>
+    </form>
+  </dialog>
+
+  <div id="toast" class="a-toast" role="status" aria-live="polite" dir="auto" hidden></div>
+</body>
+</html>
