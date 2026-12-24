@@ -9,6 +9,7 @@ export default defineConfig({
         terms: resolve(__dirname, 'terms.html'),
         vendorTerms: resolve(__dirname, 'vendor-terms.html'),
         admin: resolve(__dirname, 'admin.html'),
+        payment: resolve(__dirname, 'payment.html'),
       },
     },
   },

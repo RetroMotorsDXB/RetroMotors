@@ -282,3 +282,9 @@ fieldset.group legend { font-family: var(--font-head); font-size: 1.15rem; font-
 @media (max-width: 480px) {
   .page-terms .brand-name { display: none; }
 }
+
+/* Payment result page */
+.payment-panel { text-align: center; padding: 40px 28px; margin-block: 24px; }
+.payment-panel .actions { justify-content: center; }
+.payment-icon { width: 64px; height: 64px; margin: 0 auto 16px; border-radius: 50%; display: grid; place-items: center; font-size: 2rem; font-weight: 700; background: var(--gold-100); color: var(--gold-600); }
+.payment-icon[data-state="success"], .payment-icon[data-state="paid"] { background: #dff0ea; color: #16614a; }

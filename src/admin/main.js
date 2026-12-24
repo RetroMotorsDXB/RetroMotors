@@ -29,6 +29,7 @@ const NEXT = {
 };
 const ERR_CODES = ['not_admin', 'invalid_transition', 'fee_required', 'invalid_fee', 'fee_locked', 'invalid_note', 'not_found'];
 const VIEWS = ['applications', 'events', 'activity'];
+const MAIL_FOR_STATUS = { approved: 'approved', payment_failed: 'payment_failed', payment_completed: 'payment_completed', confirmed: 'confirmed', rejected: 'rejected', cancelled: 'cancelled' };
 
 const S = {
   lang: 'en', user: null, cars: [], vendors: [], events: [], activity: [],
@@ -308,8 +309,18 @@ function renderDetails(a) {
         <button type="button" class="a-btn a-btn-ghost" id="fee-save" ${paid ? 'disabled' : ''}>${esc(t('d.saveFee'))}</button>
       </div>
       <p class="a-muted a-small">${esc(t('d.feeHint'))}</p>
+      ${paid ? dl([
+        ['paid.amount', fmtFee(a.amount_paid ?? a.fee_amount)],
+        ['paid.at', a.paid_at ? fmtDate(a.paid_at) : ''],
+        ['paid.stripe', a.stripe_payment_intent ? `<span class="a-ltr">${esc(a.stripe_payment_intent)}</span>` : '', true],
+      ]) : ''}
       <p class="a-small" style="font-weight:600;margin:12px 0 6px">${esc(t('d.nextSteps'))}</p>
       <div class="a-actions">${steps.length ? steps.map((s) => actionButton(a, s)).join('') : `<span class="a-muted">${esc(t('d.noSteps'))}</span>`}</div>
+      ${(a.status === 'approved' || a.status === 'payment_failed') && Number(a.fee_amount) > 0 && !paid ? `
+        <p class="a-small" style="font-weight:600;margin:14px 0 6px">${esc(t('paylink.label'))}</p>
+        <div class="a-actions"><button type="button" class="a-btn a-btn-ghost a-btn-sm" id="pay-copy">${esc(t('paylink.copy'))}</button></div>
+        <p class="a-muted a-small" style="margin:6px 0 0">${esc(t('paylink.hint'))}</p>` : ''}
+      ${MAIL_FOR_STATUS[a.status] ? `<div class="a-actions" style="margin-top:12px"><button type="button" class="a-btn a-btn-ghost a-btn-sm" id="mail-resend">${esc(t('mail.resend'))}</button></div>` : ''}
     </section>
     <section class="a-section"><h3>${esc(t('d.applicant'))}</h3>${applicant}</section>
     <section class="a-section">${details}</section>
@@ -373,9 +384,10 @@ function logText(r) {
   if (r.action === 'submitted') return t('log.submitted');
   if (r.action === 'deleted') return t('log.deleted');
   if (r.action === 'note') return t('log.note');
+  if (r.action === 'email') return t('log.email', { what: t(`mailType.${r.to_value}`) });
   return t(`log.${r.action}`, { from, to });
 }
-const actorText = (a) => (a === 'applicant' ? t('log.applicant') : a === 'system' ? t('log.system') : a);
+const actorText = (a) => (a === 'applicant' ? t('log.applicant') : a === 'system' ? t('log.system') : a === 'stripe' ? t('log.stripe') : a);
 function timelineItem(r, withRef = false) {
   const ref = withRef && r.reference_code
     ? (findApp(r.kind, r.application_id)
@@ -417,13 +429,58 @@ async function runAction(to) {
   try {
     const { error } = await db.rpc('admin_update_application', { p_kind: kind, p_id: id, p_status: to, p_fee: changedFee ? fee.value : null });
     if (error) throw error;
+    const mail = await notifyStatus(kind, id);
     const row = await refreshApp(kind, id);
-    toast(t('act.done', { ref: a.reference_code, status: statusLabel(to) }));
+    const done = t('act.done', { ref: a.reference_code, status: statusLabel(to) });
+    if (mail === 'sent') toast(`${done} ${t('mail.sent')}`);
+    else if (mail === 'not_set_up') toast(`${done} ${t('mail.notSetUp')}`);
+    else if (mail === 'failed') toast(`${done} ${t('mail.failed')}`, true);
+    else toast(done);
     renderApplications();
     if (row) renderDetails(row);
   } catch (e) {
     toast(errMsg(e), true);
   } finally { setBusy(false); }
+}
+
+// Asks the server to email the applicant about their current status.
+async function notifyStatus(kind, id, force = false) {
+  try {
+    const { data } = await db.auth.getSession();
+    const r = await fetch('/api/notify-status', {
+      method: 'POST',
+      headers: { 'content-type': 'application/json', Authorization: `Bearer ${data?.session?.access_token || ''}` },
+      body: JSON.stringify({ kind, id, force }),
+    });
+    const body = await r.json().catch(() => ({}));
+    if (r.ok) return body.sent ? 'sent' : (body.reason || 'skipped');
+    if (r.status === 503) return 'not_set_up';
+    return 'failed';
+  } catch { return 'failed'; }
+}
+
+async function resendEmail() {
+  const { kind, id } = S.current;
+  const a = findApp(kind, id);
+  const type = a && MAIL_FOR_STATUS[a.status];
+  if (!type || !window.confirm(t('mail.confirmResend', { what: t(`mailType.${type}`), email: a.email }))) return;
+  setBusy(true);
+  try {
+    const mail = await notifyStatus(kind, id, true);
+    if (mail === 'sent') toast(t('mail.sent'));
+    else if (mail === 'not_set_up') toast(t('mail.notSetUp'), true);
+    else toast(t('mail.failed'), true);
+    await refreshApp(kind, id);
+    await loadTimeline(findApp(kind, id));
+  } finally { setBusy(false); }
+}
+
+async function copyPayLink() {
+  const a = findApp(S.current.kind, S.current.id);
+  if (!a?.payment_token) return;
+  const url = `${location.origin}/api/pay?ref=${encodeURIComponent(a.reference_code)}&t=${encodeURIComponent(a.payment_token)}`;
+  try { await navigator.clipboard.writeText(url); toast(t('paylink.copied')); }
+  catch { window.prompt(t('paylink.label'), url); }
 }
 
 async function saveFee() {
@@ -676,6 +733,8 @@ function bind() {
     if (act) runAction(act.dataset.action);
     else if (e.target.closest('#fee-save')) saveFee();
     else if (e.target.closest('#app-delete')) deleteApp();
+    else if (e.target.closest('#mail-resend')) resendEmail();
+    else if (e.target.closest('#pay-copy')) copyPayLink();
   });
   appDlg.addEventListener('submit', (e) => { if (e.target.id === 'note-form') addNote(e); });
   appDlg.addEventListener('close', () => { S.current = null; });

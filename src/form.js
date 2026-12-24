@@ -293,6 +293,17 @@ function setBusy(on, label) {
   $('#reg-form').setAttribute('aria-busy', on ? 'true' : 'false');
 }
 
+// Asks the server to send the "application received" emails. Never blocks or fails the form.
+function notifySubmitted(k, reference) {
+  try {
+    fetch('/api/notify-submitted', {
+      method: 'POST', keepalive: true,
+      headers: { 'content-type': 'application/json' },
+      body: JSON.stringify({ kind: k, reference }),
+    }).catch(() => {});
+  } catch { /* ignore */ }
+}
+
 async function onSubmit(e) {
   e.preventDefault();
   if (busy) return;
@@ -338,6 +349,7 @@ async function onSubmit(e) {
     const { data, error } = await supabase.rpc(kind === 'car' ? 'submit_car_application' : 'submit_vendor_application', { p: payload });
     if (error) throw error;
     showSuccess(data?.reference);
+    if (data?.reference && !data.duplicate) notifySubmitted(kind, data.reference);
   } catch (err) {
     console.error('Submission failed', err);
     showFormError(messageFor(err));
