@@ -111,14 +111,13 @@ textarea.a-input { resize: vertical; }
 .a-fee { font-size: .85rem; color: var(--muted); direction: ltr; unicode-bidi: isolate; }
 
 /* Dialogs */
-.a-dialog { width: min(860px, 100% - 24px); max-height: calc(100dvh - 24px); padding: 0; border: 0; border-radius: 18px; background: var(--cream); color: var(--ink); box-shadow: 0 20px 60px rgba(0,0,0,.25); overflow: hidden; }
-.a-dialog[open] { display: flex; flex-direction: column; }
-.a-dialog > form { display: flex; flex-direction: column; min-height: 0; flex: 1; }
+.a-dialog { width: min(860px, 100% - 24px); max-height: calc(100vh - 24px); max-height: calc(100dvh - 24px); padding: 0; border: 0; border-radius: 18px; background: var(--cream); color: var(--ink); box-shadow: 0 20px 60px rgba(0,0,0,.25); overflow-y: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; }
+.a-dialog[open] { display: block; }
 .a-dialog::backdrop { background: rgba(20,35,22,.55); }
-.a-dialog-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; padding: 18px 20px 12px; background: var(--paper); border-bottom: 1px solid var(--line); }
+.a-dialog-head { position: sticky; top: 0; z-index: 2; display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; padding: 18px 20px 12px; background: var(--paper); border-bottom: 1px solid var(--line); }
 .a-dialog-head h2 { margin: 2px 0 0; overflow-wrap: anywhere; }
-.a-dialog-body { padding: 16px 20px 24px; overflow-y: auto; flex: 1; -webkit-overflow-scrolling: touch; }
-.a-dialog-foot { display: flex; justify-content: flex-end; gap: 8px; padding: 12px 20px; background: var(--paper); border-top: 1px solid var(--line); }
+.a-dialog-body { padding: 16px 20px 24px; }
+.a-dialog-foot { position: sticky; bottom: 0; z-index: 2; display: flex; justify-content: flex-end; gap: 8px; padding: 12px 20px; background: var(--paper); border-top: 1px solid var(--line); }
 .a-section { background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius); padding: 14px 16px; margin-top: 12px; }
 .a-section > h3:first-child { margin-top: 0; }
 .a-dl { display: grid; grid-template-columns: minmax(130px, 34%) 1fr; gap: 6px 14px; margin: 0; }
@@ -176,7 +175,7 @@ textarea.a-input { resize: vertical; }
   .a-dl dt { margin-top: 8px; }
   .a-row { grid-template-columns: auto 1fr; }
   .a-row-side { grid-row: auto; grid-column: 2; justify-items: start; text-align: start; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
-  .a-dialog { width: 100%; max-width: 100%; max-height: 100dvh; height: 100dvh; border-radius: 0; }
+  .a-dialog { width: 100%; max-width: 100%; height: 100%; max-height: 100%; border-radius: 0; margin: 0; }
   .a-filters .a-input { flex: 1 1 140px; }
   .a-event { grid-template-columns: 1fr; }
 }
