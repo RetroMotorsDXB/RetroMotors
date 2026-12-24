@@ -13,6 +13,7 @@ const EMAIL_RE = /^[^@\s]+@[^@\s]+\.[^@\s]{2,}$/;
 const PLATE_TEXT_RE = /^[\p{L}\p{N}][\p{L}\p{N} -]*$/u;
 
 // Arabic-Indic and Persian digits typed on Arabic keyboards become 0-9.
+export function metres(v) { return latinDigits(v).replace(/[٫,]/g, '.').replace(/\s+/g, ''); }
 export function latinDigits(v) {
   return String(v || '').replace(/[٠-٩]/g, (d) => String(d.charCodeAt(0) - 0x0660)).replace(/[۰-۹]/g, (d) => String(d.charCodeAt(0) - 0x06f0));
 }
@@ -219,9 +220,13 @@ function checkField(input) {
   if (rule === 'name' && v.length < 2) return t('err.name');
   if (rule === 'email' && !EMAIL_RE.test(v)) return t('err.email');
   if (rule === 'phone' && !/^\+?\d{7,15}$/.test(normalizePhone(v))) return t('err.phone');
-  if (rule === 'plate_full' && (v.length > 20 || !PLATE_TEXT_RE.test(v))) return t('err.plateFull');
   if (rule === 'plate_code' && (v.length > 10 || !PLATE_TEXT_RE.test(v))) return t('err.plateCode');
   if (rule === 'plate_number' && !/^\d{1,8}$/.test(latinDigits(v))) return t('err.plateNumber');
+  if (rule === 'metres') {
+    const max = Number(input.dataset.max || 50);
+    const m = metres(v);
+    if (!/^\d{1,2}(\.\d{1,2})?$/.test(m) || Number(m) < 0.5 || Number(m) > max) return t('err.metres', { max });
+  }
   if (rule === 'year') {
     const n = Number(v);
     if (!Number.isInteger(n) || n < 1900 || n > MAX_YEAR) return t('err.year', { max: MAX_YEAR });
@@ -327,8 +332,8 @@ async function onSubmit(e) {
       photos: photoPaths,
     };
     const payload = kind === 'car'
-      ? { ...common, category: f.get('category'), make: String(f.get('make')).trim(), model: String(f.get('model')).trim(), model_year: f.get('model_year'), color: String(f.get('color')).trim(), origin: f.get('origin'), specification: f.get('specification') || '', plate_full: String(f.get('plate_full')).trim().replace(/\s+/g, ' '), plate_source: f.get('plate_source'), plate_code: String(f.get('plate_code')).trim(), plate_number: latinDigits(f.get('plate_number')).trim(), notes: String(f.get('car_notes') || '').trim() }
-      : { ...common, business_name: String(f.get('business_name')).trim(), business_type: f.get('business_type'), description: String(f.get('description')).trim(), additional_info: String(f.get('additional_info') || '').trim(), license: licensePath };
+      ? { ...common, category: f.get('category'), make: String(f.get('make')).trim(), model: String(f.get('model')).trim(), model_year: f.get('model_year'), color: String(f.get('color')).trim(), origin: f.get('origin'), specification: f.get('specification') || '', plate_source: f.get('plate_source'), plate_code: String(f.get('plate_code')).trim(), plate_number: latinDigits(f.get('plate_number')).trim(), notes: String(f.get('car_notes') || '').trim() }
+      : { ...common, business_name: String(f.get('business_name')).trim(), business_type: f.get('business_type'), description: String(f.get('description')).trim(), kiosk_length: metres(f.get('kiosk_length')), kiosk_width: metres(f.get('kiosk_width')), kiosk_height: metres(f.get('kiosk_height') || ''), additional_info: String(f.get('additional_info') || '').trim(), license: licensePath };
 
     const { data, error } = await supabase.rpc(kind === 'car' ? 'submit_car_application' : 'submit_vendor_application', { p: payload });
     if (error) throw error;
@@ -382,6 +387,7 @@ export function initForm() {
   form.addEventListener('photos-changed', () => photoPickers[kind].setError(''));
   $('#f-phone').addEventListener('blur', (e) => { if (e.target.value.trim()) e.target.value = normalizePhone(e.target.value); });
   $('#car-plate-number').addEventListener('blur', (e) => { e.target.value = latinDigits(e.target.value).trim(); });
+  ['#vendor-length', '#vendor-width', '#vendor-height'].forEach((s) => $(s).addEventListener('blur', (e) => { e.target.value = metres(e.target.value); }));
   $('#car-category').addEventListener('change', fillMakes);
   $('#car-make').addEventListener('input', () => { fillModels(); autoOrigin(); });
   $('#car-origin').addEventListener('change', (e) => { delete e.target.dataset.auto; });

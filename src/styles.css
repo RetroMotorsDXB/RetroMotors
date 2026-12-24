@@ -176,6 +176,9 @@ p { margin: 0 0 1em; }
 fieldset.group { border: 0; padding: 0; margin: 0 0 24px; min-width: 0; }
 fieldset.group legend { font-family: var(--font-head); font-size: 1.15rem; font-weight: 500; color: var(--green-950); padding: 0; margin-bottom: 14px; width: 100%; border-bottom: 1px solid var(--line); padding-bottom: 8px; }
 .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 4px 18px; }
+.grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px 14px; align-items: end; }
+.size-group { margin-top: 6px; }
+.size-group > .hint { margin-top: -2px; margin-bottom: 8px; }
 .field { margin-bottom: 12px; }
 .field label, .label-like { display: block; font-weight: 600; font-size: .95rem; margin-bottom: 6px; color: var(--green-950); }
 .req { color: var(--error); font-weight: 700; }
@@ -262,6 +265,8 @@ fieldset.group legend { font-family: var(--font-head); font-size: 1.15rem; font-
   .wrap, .narrow { width: calc(100% - 32px); }
   .actions .btn { flex: 1 1 100%; }
   .grid-2 { grid-template-columns: 1fr; }
+  .grid-3 { gap: 4px 10px; }
+  .grid-3 .opt { display: block; font-weight: 400; }
   .panel { padding: 18px; border-radius: 18px; }
   .tabs [role=tab] { font-size: .92rem; padding: 0 6px; }
   .event-card { grid-template-columns: 1fr; gap: 16px; padding: 20px; }

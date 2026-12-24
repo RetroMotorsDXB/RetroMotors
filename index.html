@@ -213,12 +213,6 @@
                   <p id="car-spec-error" class="field-error" aria-live="polite"></p>
                 </div>
                 <div class="field">
-                  <label for="car-plate-full"><span data-i18n="reg.plateFull">Plate number (full)</span> <span class="req" aria-hidden="true">*</span></label>
-                  <input id="car-plate-full" name="plate_full" required maxlength="20" autocomplete="off" dir="auto" data-rule="plate_full" placeholder="AA 12274" aria-describedby="car-plate-full-hint car-plate-full-error">
-                  <p id="car-plate-full-hint" class="hint" data-i18n="reg.plateFullHint">As written on the plate, e.g. AA 12274</p>
-                  <p id="car-plate-full-error" class="field-error" aria-live="polite"></p>
-                </div>
-                <div class="field">
                   <label for="car-plate-source"><span data-i18n="reg.plateSource">Plate source</span> <span class="req" aria-hidden="true">*</span></label>
                   <select id="car-plate-source" name="plate_source" required aria-describedby="car-plate-source-hint car-plate-source-error"></select>
                   <p id="car-plate-source-hint" class="hint" data-i18n="reg.plateSourceHint">The emirate or country that issued the plate</p>
@@ -266,6 +260,27 @@
                   <p id="vendor-type-error" class="field-error" aria-live="polite"></p>
                 </div>
               </div>
+              <div class="size-group">
+                <p class="label-like" data-i18n="reg.kioskSize">Requested kiosk size</p>
+                <p id="vendor-size-hint" class="hint" data-i18n="reg.kioskSizeHint">In metres, e.g. 3 × 3. Add the height only if it applies.</p>
+                <div class="grid-3">
+                  <div class="field">
+                    <label for="vendor-length"><span data-i18n="reg.kioskLength">Length (m)</span> <span class="req" aria-hidden="true">*</span></label>
+                    <input id="vendor-length" name="kiosk_length" required inputmode="decimal" maxlength="5" autocomplete="off" dir="ltr" data-rule="metres" data-max="50" placeholder="3" aria-describedby="vendor-size-hint vendor-length-error">
+                    <p id="vendor-length-error" class="field-error" aria-live="polite"></p>
+                  </div>
+                  <div class="field">
+                    <label for="vendor-width"><span data-i18n="reg.kioskWidth">Width (m)</span> <span class="req" aria-hidden="true">*</span></label>
+                    <input id="vendor-width" name="kiosk_width" required inputmode="decimal" maxlength="5" autocomplete="off" dir="ltr" data-rule="metres" data-max="50" placeholder="3" aria-describedby="vendor-size-hint vendor-width-error">
+                    <p id="vendor-width-error" class="field-error" aria-live="polite"></p>
+                  </div>
+                  <div class="field">
+                    <label for="vendor-height"><span data-i18n="reg.kioskHeight">Height (m)</span> <span class="opt" data-i18n="reg.ifApplicable">(if applicable)</span></label>
+                    <input id="vendor-height" name="kiosk_height" inputmode="decimal" maxlength="5" autocomplete="off" dir="ltr" data-rule="metres" data-max="10" placeholder="2.5" aria-describedby="vendor-size-hint vendor-height-error">
+                    <p id="vendor-height-error" class="field-error" aria-live="polite"></p>
+                  </div>
+                </div>
+              </div>
               <div class="field">
                 <label for="vendor-description"><span data-i18n="reg.description">Business description</span> <span class="req" aria-hidden="true">*</span></label>
                 <textarea id="vendor-description" name="description" rows="3" required maxlength="2000" data-i18n-placeholder="reg.descriptionPh" placeholder="What will you offer at the event?" aria-describedby="vendor-description-error"></textarea>
@@ -273,7 +288,7 @@
               </div>
               <div class="field">
                 <label for="vendor-extra"><span data-i18n="reg.extra">Additional information</span> <span class="opt" data-i18n="reg.optional">(optional)</span></label>
-                <textarea id="vendor-extra" name="additional_info" rows="2" maxlength="2000" data-i18n-placeholder="reg.extraPh" placeholder="Stall size, power needs or anything else" aria-describedby="vendor-extra-error"></textarea>
+                <textarea id="vendor-extra" name="additional_info" rows="2" maxlength="2000" data-i18n-placeholder="reg.extraPh" placeholder="Power needs or anything else" aria-describedby="vendor-extra-error"></textarea>
                 <p id="vendor-extra-error" class="field-error" aria-live="polite"></p>
               </div>
               <div id="vendor-photos" class="field photo-field">
